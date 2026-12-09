@@ -16,6 +16,9 @@ import {
   Sparkles,
 } from 'lucide-react';
 import heroBg from '../assets/bg.png';
+import inkCloudVarA from '../assets/Create_variation_of_image_35865e2c_2K(1).png';
+import inkCloudVarB from '../assets/Create_variation_of_image_adc06e63_2K(1).png';
+import inkPopSprite from '../assets/Creating_clouds_for_popping_anim…_427525fc_2K(1).png';
 import heroPhoto from '../assets/photo.png';
 import { HERO_KEYWORDS } from '../utils/portfolioData';
 import { scrollToTarget } from '../utils/scroll';
@@ -61,6 +64,162 @@ const BOTTOM_OUTLINE_ROWS = [0.85, 0.7, 0.56, 0.42];
 const MAIN_NAME_CHARS = 'SAYANTH P'.split('');
 const ROLE_SEGMENTS = ['Developer', '\u00D7', 'Designer'];
 
+const POP_CLOUD_SRC_W = 1080;
+const POP_CLOUD_SRC_H = 602;
+
+const POP_CLOUD_CLIPS = {
+  small: { x: 6, y: 230, w: 120, h: 138 },
+  medium: { x: 127, y: 182, w: 157, h: 212 },
+  large: { x: 285, y: 38, w: 780, h: 526 },
+};
+
+const POP_CLOUDS = [
+  {
+    id: 'pop-bg-bloom',
+    depth: 'back',
+    clip: POP_CLOUD_CLIPS.large,
+    positionClass: 'hero-pop-cloud--lg-bloom',
+    popAt: 0.42,
+    popDuration: 0.72,
+    startRotate: -8,
+    targetRotate: -1.5,
+    targetOpacity: 0.72,
+    parallaxFromX: 0,
+    parallaxToX: 18,
+    parallaxFromY: -22,
+    parallaxToY: 42,
+    parallaxScale: 1.18,
+    driftX: 12,
+    driftY: -6,
+    driftRot: 2,
+  },
+  {
+    id: 'pop-mid-left',
+    depth: 'mid',
+    clip: POP_CLOUD_CLIPS.medium,
+    positionClass: 'hero-pop-cloud--mid-left',
+    popAt: 0.22,
+    popDuration: 0.44,
+    startRotate: -26,
+    targetRotate: -10,
+    targetOpacity: 0.84,
+    parallaxFromX: 72,
+    parallaxToX: -42,
+    parallaxFromY: 75,
+    parallaxToY: -108,
+    parallaxScale: 1.16,
+    driftX: -12,
+    driftY: -9,
+    driftRot: 5,
+  },
+  {
+    id: 'pop-mid-right',
+    depth: 'mid',
+    clip: POP_CLOUD_CLIPS.medium,
+    positionClass: 'hero-pop-cloud--mid-right',
+    popAt: 0.34,
+    popDuration: 0.46,
+    startRotate: 24,
+    targetRotate: 12,
+    targetOpacity: 0.84,
+    parallaxFromX: -76,
+    parallaxToX: 46,
+    parallaxFromY: 82,
+    parallaxToY: -116,
+    parallaxScale: 1.16,
+    driftX: 14,
+    driftY: -9,
+    driftRot: -5,
+  },
+  {
+    id: 'pop-front-top-left',
+    depth: 'front',
+    clip: POP_CLOUD_CLIPS.small,
+    positionClass: 'hero-pop-cloud--front-top-left',
+    popAt: 0.12,
+    popDuration: 0.34,
+    startRotate: -36,
+    targetRotate: -14,
+    targetOpacity: 0.9,
+    parallaxFromX: 58,
+    parallaxToX: -54,
+    parallaxFromY: 110,
+    parallaxToY: -185,
+    parallaxScale: 1.28,
+    driftX: -10,
+    driftY: -10,
+    driftRot: 6,
+  },
+  {
+    id: 'pop-front-top-right',
+    depth: 'front',
+    clip: POP_CLOUD_CLIPS.small,
+    positionClass: 'hero-pop-cloud--front-top-right',
+    popAt: 0.2,
+    popDuration: 0.36,
+    startRotate: -165,
+    targetRotate: -132,
+    targetOpacity: 0.86,
+    parallaxFromX: -58,
+    parallaxToX: 52,
+    parallaxFromY: 115,
+    parallaxToY: -190,
+    parallaxScale: 1.26,
+    driftX: 10,
+    driftY: -11,
+    driftRot: -6,
+  },
+  {
+    id: 'pop-front-bottom-left',
+    depth: 'front',
+    clip: POP_CLOUD_CLIPS.medium,
+    positionClass: 'hero-pop-cloud--front-bottom-left',
+    popAt: 0.5,
+    popDuration: 0.42,
+    startRotate: 42,
+    targetRotate: 18,
+    targetOpacity: 0.82,
+    parallaxFromX: 46,
+    parallaxToX: -48,
+    parallaxFromY: 135,
+    parallaxToY: -215,
+    parallaxScale: 1.24,
+    driftX: -12,
+    driftY: 10,
+    driftRot: -5,
+  },
+  {
+    id: 'pop-front-bottom-right',
+    depth: 'front',
+    clip: POP_CLOUD_CLIPS.small,
+    positionClass: 'hero-pop-cloud--front-bottom-right',
+    popAt: 0.58,
+    popDuration: 0.4,
+    startRotate: 118,
+    targetRotate: 144,
+    targetOpacity: 0.88,
+    parallaxFromX: -48,
+    parallaxToX: 44,
+    parallaxFromY: 140,
+    parallaxToY: -220,
+    parallaxScale: 1.3,
+    driftX: 11,
+    driftY: 10,
+    driftRot: 6,
+  },
+];
+
+const POP_CLOUD_BY_ID = Object.fromEntries(POP_CLOUDS.map((cloud) => [cloud.id, cloud]));
+
+function getPopSpriteStyle(clip) {
+  return {
+    width: `${((POP_CLOUD_SRC_W / clip.w) * 100).toFixed(3)}%`,
+    height: `${((POP_CLOUD_SRC_H / clip.h) * 100).toFixed(3)}%`,
+    left: `${((-clip.x / clip.w) * 100).toFixed(3)}%`,
+    top: `${((-clip.y / clip.h) * 100).toFixed(3)}%`,
+  };
+}
+
 const SCATTER_ZONES = [
   { top: 12, left: 5 },
   { top: 19, left: 20 },
@@ -105,8 +264,13 @@ function createScatteredKeywords() {
 export default function Hero({ isLoaded, onLogosReveal }) {
   const sectionRef = useRef(null);
   const bgHoverRef = useRef(null);
+  const midCloudsHoverRef = useRef(null);
+  const frontCloudsHoverRef = useRef(null);
   const bgRef = useRef(null);
+  const inkVarARef = useRef(null);
+  const inkVarBRef = useRef(null);
   const auraRef = useRef(null);
+  const curtainDimRef = useRef(null);
   const photoAreaRef = useRef(null);
   const photoHoverRef = useRef(null);
   const photoRef = useRef(null);
@@ -163,6 +327,33 @@ export default function Hero({ isLoaded, onLogosReveal }) {
           y: 18,
         });
       }
+      const popCloudNodes = sectionRef.current?.querySelectorAll('.hero-pop-cloud');
+      popCloudNodes?.forEach((cloudEl) => {
+        const cfg = POP_CLOUD_BY_ID[cloudEl.dataset.cloudId];
+        const popEl = cloudEl.querySelector('.hero-pop-cloud-pop');
+        if (cfg) {
+          gsap.set(cloudEl, {
+            x: cfg.parallaxFromX,
+            y: cfg.parallaxFromY,
+            scale: 1,
+          });
+        }
+        if (popEl) {
+          gsap.set(popEl, {
+            opacity: 0,
+            scale: 0.08,
+            rotation: cfg?.startRotate ?? 0,
+          });
+        }
+      });
+      gsap.set(curtainDimRef.current, {
+        opacity: 0,
+      });
+      gsap.set(photoAreaRef.current, {
+        y: 0,
+        scale: 1,
+        opacity: 1,
+      });
       gsap.set(photoRef.current, {
         opacity: 1,
         scale: 1,
@@ -212,11 +403,19 @@ export default function Hero({ isLoaded, onLogosReveal }) {
       const bioMaskWords = Array.from(
         bioCardRef.current?.querySelectorAll('.hero-bio-mask-word') || []
       );
+      const popCloudNodes = Array.from(
+        sectionRef.current?.querySelectorAll('.hero-pop-cloud') || []
+      );
+      const heroScrollDist = 2000;
+      const getCurtainDist = () => Math.max(window.innerHeight, 580);
+      const curtainDist = getCurtainDist();
+      const exitUnits = 3.45 * (curtainDist / heroScrollDist);
+
       const scrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=2000',
+          end: () => `+=${heroScrollDist + getCurtainDist()}`,
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
@@ -224,20 +423,22 @@ export default function Hero({ isLoaded, onLogosReveal }) {
           invalidateOnRefresh: true,
           refreshPriority: 10,
           onUpdate: (self) => {
+            const heroProgress = self.progress * (1 + getCurtainDist() / heroScrollDist);
+
             if (keywordsLayerRef.current) {
               keywordsLayerRef.current.style.pointerEvents =
-                self.progress > 0.25 ? 'auto' : 'none';
+                heroProgress > 0.25 && heroProgress < 1.05 ? 'auto' : 'none';
             }
 
             if (mainNameRef.current) {
-              mainNameRef.current.style.pointerEvents = self.progress < 0.32 ? 'auto' : 'none';
+              mainNameRef.current.style.pointerEvents = heroProgress < 0.32 ? 'auto' : 'none';
             }
 
-            // Show navbar only after all 13 keyword logo elements have appeared (progress >= 0.46)
-            if (!navShownRef.current && self.progress >= 0.46) {
+            // Show navbar only after all 13 keyword logo elements have appeared (heroProgress >= 0.46)
+            if (!navShownRef.current && heroProgress >= 0.46) {
               navShownRef.current = true;
               onLogosRevealRef.current?.(true);
-            } else if (navShownRef.current && self.progress < 0.4) {
+            } else if (navShownRef.current && heroProgress < 0.4) {
               navShownRef.current = false;
               onLogosRevealRef.current?.(false);
             }
@@ -462,9 +663,10 @@ export default function Hero({ isLoaded, onLogosReveal }) {
         // Phase 2 (1.45 -> 3.45): 2-second solo portrait + logos showcase hold
         .fromTo(
           photoRef.current,
-          { scale: 1 },
+          { scale: 1, yPercent: 0 },
           {
-            scale: 1.06,
+            scale: 1.07,
+            yPercent: -2.5,
             duration: 2.0,
             ease: 'none',
           },
@@ -473,13 +675,112 @@ export default function Hero({ isLoaded, onLogosReveal }) {
         .to(
           bgRef.current,
           {
-            scale: 1.12,
-            yPercent: 8,
+            scale: 1.14,
+            yPercent: 10,
             duration: 2.0,
             ease: 'none',
           },
           1.45
         );
+
+      // Phase 3 (3.45 -> 3.45 + exitUnits): Hero remains pinned & sinks subtly underneath rising ink curtain
+      scrollTl
+        .to(
+          photoAreaRef.current,
+          {
+            y: 74,
+            scale: 0.94,
+            opacity: 0.2,
+            duration: exitUnits,
+            ease: 'power1.inOut',
+          },
+          3.45
+        )
+        .to(
+          bgRef.current,
+          {
+            yPercent: 16,
+            scale: 1.2,
+            opacity: 0.28,
+            duration: exitUnits,
+            ease: 'power1.inOut',
+          },
+          3.45
+        )
+        .to(
+          keywordsLayerRef.current,
+          {
+            y: 54,
+            opacity: 0.14,
+            scale: 0.94,
+            duration: exitUnits,
+            ease: 'power1.inOut',
+          },
+          3.45
+        )
+        .to(
+          bioCardRef.current,
+          {
+            y: 36,
+            opacity: 0,
+            scale: 0.94,
+            duration: exitUnits * 0.72,
+            ease: 'power1.in',
+          },
+          3.45
+        )
+        .to(
+          curtainDimRef.current,
+          {
+            opacity: 0.68,
+            duration: exitUnits,
+            ease: 'power1.inOut',
+          },
+          3.45
+        );
+
+      // Popping cloud parallax across depth layers: continuous scroll travel + staggered radial pops
+      popCloudNodes.forEach((cloudEl) => {
+        const cfg = POP_CLOUD_BY_ID[cloudEl.dataset.cloudId];
+        const popEl = cloudEl.querySelector('.hero-pop-cloud-pop');
+        if (!cfg) return;
+
+        scrollTl.fromTo(
+          cloudEl,
+          {
+            x: cfg.parallaxFromX,
+            y: cfg.parallaxFromY,
+            scale: 1,
+          },
+          {
+            x: cfg.parallaxToX,
+            y: cfg.parallaxToY,
+            scale: cfg.parallaxScale,
+            duration: 3.45,
+            ease: 'none',
+          },
+          0
+        );
+
+        if (popEl) {
+          scrollTl.fromTo(
+            popEl,
+            {
+              opacity: 0,
+              scale: 0.08,
+              rotation: cfg.startRotate,
+            },
+            {
+              opacity: cfg.targetOpacity,
+              scale: 1,
+              rotation: cfg.targetRotate,
+              duration: cfg.popDuration,
+              ease: 'back.out(2.0)',
+            },
+            cfg.popAt
+          );
+        }
+      });
     }, sectionRef);
 
     const refreshId = requestAnimationFrame(() => {
@@ -526,6 +827,60 @@ export default function Hero({ isLoaded, onLogosReveal }) {
           ease: 'sine.inOut',
         });
       }
+
+      // Continuous opposing ink-cloud drift & breathing over bg.png
+      if (inkVarARef.current) {
+        gsap.fromTo(
+          inkVarARef.current,
+          { opacity: 0.26, scale: 0.99, x: -14, y: 8, rotation: -1.4 },
+          {
+            opacity: 0.56,
+            scale: 1.05,
+            x: 16,
+            y: -10,
+            rotation: 1.6,
+            duration: 7.4,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          }
+        );
+      }
+
+      if (inkVarBRef.current) {
+        gsap.fromTo(
+          inkVarBRef.current,
+          { opacity: 0.5, scale: 1.04, x: 16, y: -8, rotation: 1.6 },
+          {
+            opacity: 0.22,
+            scale: 0.98,
+            x: -16,
+            y: 10,
+            rotation: -1.5,
+            duration: 8.8,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          }
+        );
+      }
+
+      const popCloudNodes = sectionRef.current?.querySelectorAll('.hero-pop-cloud');
+      popCloudNodes?.forEach((cloudEl, idx) => {
+        const cfg = POP_CLOUD_BY_ID[cloudEl.dataset.cloudId];
+        const inner = cloudEl.querySelector('.hero-pop-cloud-inner');
+        if (!cfg || !inner) return;
+        gsap.to(inner, {
+          x: cfg.driftX,
+          y: cfg.driftY,
+          rotation: cfg.driftRot,
+          duration: 4.4 + idx * 0.65,
+          delay: -(idx * 0.65),
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -548,6 +903,23 @@ export default function Hero({ isLoaded, onLogosReveal }) {
     });
     const bgScale = gsap.quickTo(bgHoverRef.current, 'scale', {
       duration: 0.9,
+      ease: 'power3.out',
+    });
+
+    const midX = gsap.quickTo(midCloudsHoverRef.current, 'x', {
+      duration: 0.85,
+      ease: 'power3.out',
+    });
+    const midY = gsap.quickTo(midCloudsHoverRef.current, 'y', {
+      duration: 0.85,
+      ease: 'power3.out',
+    });
+    const frontX = gsap.quickTo(frontCloudsHoverRef.current, 'x', {
+      duration: 0.78,
+      ease: 'power3.out',
+    });
+    const frontY = gsap.quickTo(frontCloudsHoverRef.current, 'y', {
+      duration: 0.78,
       ease: 'power3.out',
     });
 
@@ -581,6 +953,11 @@ export default function Hero({ isLoaded, onLogosReveal }) {
       bgRot(nx * 0.9);
       bgScale(1.03);
 
+      midX(-nx * 34);
+      midY(-ny * 22);
+      frontX(-nx * 48);
+      frontY(-ny * 30);
+
       photoX(-nx * 10);
       photoY(-ny * 6);
 
@@ -600,6 +977,10 @@ export default function Hero({ isLoaded, onLogosReveal }) {
       bgY(0);
       bgRot(0);
       bgScale(1);
+      midX(0);
+      midY(0);
+      frontX(0);
+      frontY(0);
       photoX(0);
       photoY(0);
       stackX(0);
@@ -782,6 +1163,30 @@ export default function Hero({ isLoaded, onLogosReveal }) {
     return () => cleanups.forEach((fn) => fn());
   }, []);
 
+  const renderPopClouds = (depth) =>
+    POP_CLOUDS.filter((cloud) => cloud.depth === depth).map((cloud) => (
+      <div
+        key={cloud.id}
+        data-cloud-id={cloud.id}
+        className={`hero-pop-cloud ${cloud.positionClass}`}
+      >
+        <div className="hero-pop-cloud-pop">
+          <div
+            className="hero-pop-cloud-inner"
+            style={{ aspectRatio: `${cloud.clip.w} / ${cloud.clip.h}` }}
+          >
+            <img
+              src={inkPopSprite}
+              alt=""
+              className="hero-pop-cloud-sprite"
+              style={getPopSpriteStyle(cloud.clip)}
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    ));
+
   return (
     <section ref={sectionRef} className="hero-fullpage" id="home">
       {/* Inline SVG filter for gooey hover on logo medallions */}
@@ -797,18 +1202,43 @@ export default function Hero({ isLoaded, onLogosReveal }) {
           </filter>
         </defs>
       </svg>
-      {/* Background ink-splash image layer */}
+      {/* Background depth plane (z=1): bg.png + continuous variations + deep bloom cloud */}
       <div ref={bgHoverRef} className="hero-bg-hover" aria-hidden="true">
-        <div
-          ref={bgRef}
-          className="hero-bg"
-          id="heroBg"
-          style={{ backgroundImage: `url(${heroBg})` }}
-        />
+        <div ref={bgRef} className="hero-bg-stage">
+          <div
+            className="hero-bg"
+            id="heroBg"
+            style={{ backgroundImage: `url(${heroBg})` }}
+          />
+          <img
+            ref={inkVarARef}
+            src={inkCloudVarA}
+            alt=""
+            className="hero-ink-variation hero-ink-variation--a"
+            decoding="async"
+          />
+          <img
+            ref={inkVarBRef}
+            src={inkCloudVarB}
+            alt=""
+            className="hero-ink-variation hero-ink-variation--b"
+            decoding="async"
+          />
+        </div>
+        <div className="hero-pop-clouds">{renderPopClouds('back')}</div>
       </div>
 
       {/* Subtle pointer-reactive radial ink aura */}
       <div ref={auraRef} className="hero-bg-aura" aria-hidden="true" />
+
+      {/* Mid-ground depth plane (z=2): flank popping clouds behind portrait */}
+      <div
+        ref={midCloudsHoverRef}
+        className="hero-parallax-plane hero-parallax-plane--mid"
+        aria-hidden="true"
+      >
+        {renderPopClouds('mid')}
+      </div>
 
       {/* Centered portrait photo blended into the ink splash */}
       <div ref={photoAreaRef} className="hero-photo-area">
@@ -821,6 +1251,15 @@ export default function Hero({ isLoaded, onLogosReveal }) {
             id="heroPhoto"
           />
         </div>
+      </div>
+
+      {/* Foreground depth plane (z=4): fast upward-rushing edge clouds in front of portrait */}
+      <div
+        ref={frontCloudsHoverRef}
+        className="hero-parallax-plane hero-parallax-plane--front"
+        aria-hidden="true"
+      >
+        {renderPopClouds('front')}
       </div>
 
       {/* Stacked repeating SAYANTH P typography (outlines + solid center) */}
@@ -929,6 +1368,9 @@ export default function Hero({ isLoaded, onLogosReveal }) {
         <span className="hero-scroll-line" aria-hidden="true" />
         <span>Scroll</span>
       </button>
+
+      {/* Darkening ink veil when sticky Hero sinks beneath the rising About curtain */}
+      <div ref={curtainDimRef} className="hero-curtain-dim" aria-hidden="true" />
     </section>
   );
 }

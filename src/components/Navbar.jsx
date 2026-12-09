@@ -156,7 +156,6 @@ function StudioNavLink({ link, isActive, isDarkSurface, onSelect }) {
 
 export default function Navbar({ isVisible, isScrolled, isDarkSurface, isLoaded, activeSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dockPosition, setDockPosition] = useState('bottom');
 
   const headerRef = useRef(null);
   const pillRef = useRef(null);
@@ -170,9 +169,6 @@ export default function Navbar({ isVisible, isScrolled, isDarkSurface, isLoaded,
   const drawerItemsRef = useRef([]);
   const drawerFooterRef = useRef(null);
   const drawerTlRef = useRef(null);
-  const hasMountedRef = useRef(false);
-  const dockRef = useRef('bottom');
-  const prevDockRef = useRef('bottom');
 
   // Keep navbar hidden until all hero keyword logos are displayed (or scrolled past hero)
   useEffect(() => {
@@ -187,9 +183,8 @@ export default function Navbar({ isVisible, isScrolled, isDarkSurface, isLoaded,
       return undefined;
     }
 
-    const offsetY = dockRef.current === 'top' ? -24 : 24;
     const tween = gsap.to(header, {
-      y: shouldShow ? 0 : offsetY,
+      y: shouldShow ? 0 : -24,
       opacity: shouldShow ? 1 : 0,
       duration: shouldShow ? 0.45 : 0.26,
       ease: shouldShow ? 'power3.out' : 'power2.in',
@@ -198,63 +193,6 @@ export default function Navbar({ isVisible, isScrolled, isDarkSurface, isLoaded,
 
     return () => tween.kill();
   }, [isVisible, isLoaded, mobileOpen]);
-
-  // Step 1: Animate navbar out before switching between bottom-of-hero and top dock
-  useEffect(() => {
-    const targetDock = isDarkSurface ? 'top' : 'bottom';
-    if (!hasMountedRef.current) {
-      hasMountedRef.current = true;
-      dockRef.current = targetDock;
-      setDockPosition(targetDock);
-      return undefined;
-    }
-
-    if (targetDock === dockRef.current) return undefined;
-
-    const header = headerRef.current;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!header || prefersReducedMotion) {
-      dockRef.current = targetDock;
-      setDockPosition(targetDock);
-      return undefined;
-    }
-
-    const exitY = dockRef.current === 'bottom' ? 22 : -22;
-    const tween = gsap.to(header, {
-      y: exitY,
-      opacity: 0,
-      duration: 0.18,
-      ease: 'power2.in',
-      onComplete: () => {
-        dockRef.current = targetDock;
-        setDockPosition(targetDock);
-      },
-    });
-
-    return () => tween.kill();
-  }, [isDarkSurface]);
-
-  // Step 2: Animate navbar smoothly into the newly docked edge only when dockPosition itself changes
-  useEffect(() => {
-    if (prevDockRef.current === dockPosition) return undefined;
-    prevDockRef.current = dockPosition;
-
-    if (!isLoaded || !isVisible || !headerRef.current) return undefined;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return undefined;
-
-    const enterY = dockPosition === 'top' ? -22 : 22;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        headerRef.current,
-        { y: enterY, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.36, ease: 'power3.out' }
-      );
-    }, headerRef);
-
-    return () => ctx.revert();
-  }, [dockPosition, isLoaded, isVisible]);
 
   // Magnetic hover for brand mark, CTA, and Menu button
   useEffect(() => {
@@ -304,9 +242,8 @@ export default function Navbar({ isVisible, isScrolled, isDarkSurface, isLoaded,
     if (!drawer) return undefined;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const closedClip =
-      dockPosition === 'bottom' ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)';
-    const itemOffset = dockPosition === 'bottom' ? 40 : -32;
+    const closedClip = 'inset(0% 0% 100% 0%)';
+    const itemOffset = -32;
 
     const ctx = gsap.context(() => {
       gsap.set(drawer, {
@@ -364,7 +301,7 @@ export default function Navbar({ isVisible, isScrolled, isDarkSurface, isLoaded,
     }, drawerRef);
 
     return () => ctx.revert();
-  }, [dockPosition]);
+  }, []);
 
   // Synchronize menu open/close state with GSAP drawer, hamburger morph, Lenis, and Escape key
   useEffect(() => {
@@ -413,10 +350,7 @@ export default function Navbar({ isVisible, isScrolled, isDarkSurface, isLoaded,
     scrollToTarget(href);
   };
 
-  const isTopDock = dockPosition === 'top';
-  const positionClasses = isTopDock
-    ? 'top-0 pt-3 px-4 md:px-8'
-    : 'bottom-0 pb-4 md:pb-5 px-4 md:px-8';
+  const positionClasses = 'top-0 pt-3 px-4 md:px-8';
 
   const containerClasses = isDarkSurface || mobileOpen
     ? 'bg-[#0b0b0b]/88 border-white/[0.12] text-white shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
@@ -519,9 +453,7 @@ export default function Navbar({ isVisible, isScrolled, isDarkSurface, isLoaded,
         aria-modal="true"
         aria-label="Mobile Navigation Menu"
         aria-hidden={!mobileOpen}
-        className={`lg:hidden fixed inset-0 z-[55] bg-[#080808]/95 backdrop-blur-2xl flex flex-col justify-between px-6 sm:px-10 ${
-          isTopDock ? 'pt-24 pb-10' : 'pt-14 pb-24'
-        }`}
+        className="lg:hidden fixed inset-0 z-[55] bg-[#080808]/95 backdrop-blur-2xl flex flex-col justify-between px-6 sm:px-10 pt-24 pb-10"
       >
         <nav className="flex flex-col gap-2 my-auto" aria-label="Mobile Navigation">
           {NAV_LINKS.map((link, idx) => {

@@ -225,6 +225,7 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
 /* ── HERO FULLPAGE ──────────────────────────────────── */
 .hero-fullpage {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: 100vh;
   min-height: 580px;
@@ -235,12 +236,31 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
   justify-content: center;
 }
 
+.hero-curtain-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: radial-gradient(circle at 50% 60%, rgba(8, 8, 8, 0.85), #080808);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
 .hero-bg-hover {
   position: absolute;
   inset: -3%;
   width: 106%;
   height: 106%;
   z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-bg-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   will-change: transform;
 }
@@ -255,7 +275,114 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
   background-size: cover;
   opacity: 1;
   pointer-events: none;
+}
+
+.hero-ink-variation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  will-change: transform, opacity;
+}
+
+.hero-pop-clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-parallax-plane {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  pointer-events: none;
   will-change: transform;
+}
+
+.hero-parallax-plane--mid {
+  z-index: 2;
+}
+
+.hero-parallax-plane--front {
+  z-index: 4;
+}
+
+.hero-pop-cloud {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-pop-cloud-pop {
+  width: 100%;
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.hero-pop-cloud--lg-bloom {
+  inset: 0;
+  margin: auto;
+  width: clamp(300px, 66vw, 940px);
+  height: fit-content;
+}
+
+.hero-pop-cloud--mid-left {
+  top: 24%;
+  left: 9%;
+  width: clamp(118px, 14vw, 210px);
+}
+
+.hero-pop-cloud--mid-right {
+  top: 19%;
+  right: 8%;
+  width: clamp(122px, 14.5vw, 215px);
+}
+
+.hero-pop-cloud--front-top-left {
+  top: 9%;
+  left: 4%;
+  width: clamp(90px, 10.5vw, 152px);
+}
+
+.hero-pop-cloud--front-top-right {
+  top: 8%;
+  right: 4%;
+  width: clamp(86px, 10vw, 144px);
+}
+
+.hero-pop-cloud--front-bottom-left {
+  bottom: 12%;
+  left: 4%;
+  width: clamp(116px, 13vw, 188px);
+}
+
+.hero-pop-cloud--front-bottom-right {
+  bottom: 13%;
+  right: 5%;
+  width: clamp(92px, 10.5vw, 150px);
+}
+
+.hero-pop-cloud-inner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.hero-pop-cloud-sprite {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  display: block;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .hero-bg-aura {
@@ -678,6 +805,68 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
 .btn-full {
   width: 100%;
   justify-content: center;
+}
+
+/* ── RISING INK-SMOKE CURTAIN SHELL ─────────────────── */
+.dark-curtain-shell {
+  position: relative;
+  z-index: 15;
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dark-curtain-shell {
+    margin-top: min(-100vh, -580px);
+  }
+}
+
+.curtain-ink-ridge {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: clamp(320px, 46vh, 460px);
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 100%);
+}
+
+.curtain-ink-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--bg2) 0%,
+    rgba(17, 17, 17, 0.94) 12%,
+    rgba(8, 8, 8, 0.45) 36%,
+    rgba(8, 8, 8, 0) 68%
+  );
+}
+
+.curtain-ink-plume {
+  position: absolute;
+  bottom: -16px;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.curtain-ink-plume-inner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.curtain-ink-plume-inner.is-flipped {
+  transform: scaleX(-1);
+}
+
+.curtain-ink-plume-img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  display: block;
+  filter: brightness(0.22) contrast(1.22);
 }
 
 /* ── TICKER ─────────────────────────────────────────── */
@@ -1356,6 +1545,8 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
 
 /* ── FOOTER ─────────────────────────────────────────── */
 .footer {
+  position: relative;
+  z-index: 15;
   border-top: 1px solid var(--border);
   background: #000;
   padding: 4rem 0 2rem;

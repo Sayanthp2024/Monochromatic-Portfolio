@@ -48,18 +48,18 @@ export default function About() {
     if (prefersReducedMotion) return undefined;
 
     const ctx = gsap.context(() => {
-      // Architectural curtain reveal on frame + scale settle on inner portrait
+      // Scroll-synced architectural curtain reveal on frame + scale settle on inner portrait
       gsap.fromTo(
         photoFrameRef.current,
         { clipPath: 'inset(100% 0% 0% 0%)' },
         {
           clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 1.15,
-          ease: 'power4.out',
+          ease: 'none',
           scrollTrigger: {
             trigger: photoWrapRef.current,
-            start: 'top 82%',
-            once: true,
+            start: 'top 88%',
+            end: 'top 38%',
+            scrub: 0.7,
           },
         }
       );
@@ -69,12 +69,12 @@ export default function About() {
         { scale: 1.2 },
         {
           scale: 1.04,
-          duration: 1.3,
-          ease: 'power3.out',
+          ease: 'none',
           scrollTrigger: {
             trigger: photoWrapRef.current,
-            start: 'top 82%',
-            once: true,
+            start: 'top 88%',
+            end: 'top 38%',
+            scrub: 0.7,
           },
         }
       );
@@ -128,7 +128,7 @@ export default function About() {
         }
       );
 
-      // Staggered body paragraphs, facts, and action buttons reveal
+      // Scroll-synced staggered body paragraphs, facts, and action buttons reveal
       const blocks = contentRef.current?.querySelectorAll('.about-stagger');
       gsap.fromTo(
         blocks,
@@ -136,13 +136,13 @@ export default function About() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.75,
           stagger: 0.08,
-          ease: 'power3.out',
+          ease: 'none',
           scrollTrigger: {
             trigger: contentRef.current,
-            start: 'top 78%',
-            once: true,
+            start: 'top 86%',
+            end: 'top 32%',
+            scrub: 0.7,
           },
         }
       );
