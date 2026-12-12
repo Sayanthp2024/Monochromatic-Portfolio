@@ -810,7 +810,7 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dark-curtain-shell.is-curtain-active {
+  .has-curtain-overlap .dark-curtain-shell.is-curtain-active {
     margin-top: min(-100vh, -580px);
   }
 }
@@ -833,10 +833,10 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
   inset: 0;
   background: linear-gradient(
     to top,
-    var(--bg2) 0%,
-    rgba(17, 17, 17, 0.94) 12%,
-    rgba(8, 8, 8, 0.45) 36%,
-    rgba(8, 8, 8, 0) 68%
+    var(--bg) 0%,
+    rgba(8, 8, 8, 0.94) 14%,
+    rgba(8, 8, 8, 0.45) 38%,
+    rgba(8, 8, 8, 0) 70%
   );
 }
 
@@ -867,11 +867,11 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
 
 /* ── TICKER ─────────────────────────────────────────── */
 .ticker {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   padding: 1.2rem 0;
   overflow: hidden;
-  background: var(--bg2);
+  background: transparent;
 }
 
 .ticker-track {

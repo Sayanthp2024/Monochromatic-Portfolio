@@ -769,14 +769,13 @@ export default function Hero({ isLoaded, onLogosReveal }) {
       });
     }, sectionRef);
 
-    const refreshId = requestAnimationFrame(() => {
+      document.documentElement.classList.add('has-curtain-overlap');
       ScrollTrigger.refresh();
-    });
 
-    return () => {
-      cancelAnimationFrame(refreshId);
-      ctx.revert();
-    };
+      return () => {
+        document.documentElement.classList.remove('has-curtain-overlap');
+        ctx.revert();
+      };
   }, [isLoaded, scatteredKeywords]);
 
   // Continuous organic floating drift ("move here and there") on each logo medallion
