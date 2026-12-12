@@ -540,16 +540,6 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
   will-change: transform;
 }
 
-.hero-sparkle {
-  position: absolute;
-  right: 5vw;
-  bottom: 6.2rem;
-  width: clamp(28px, 3vw, 44px);
-  height: clamp(28px, 3vw, 44px);
-  z-index: 6;
-  pointer-events: none;
-}
-
 .hero-bio-card {
   position: absolute;
   left: 0;

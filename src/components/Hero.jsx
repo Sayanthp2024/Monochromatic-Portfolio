@@ -277,7 +277,6 @@ export default function Hero({ isLoaded, onLogosReveal }) {
   const stackRef = useRef(null);
   const mainScrollRef = useRef(null);
   const mainNameRef = useRef(null);
-  const sparkleRef = useRef(null);
   const scrollCueRef = useRef(null);
   const bioCardRef = useRef(null);
   const keywordsLayerRef = useRef(null);
@@ -305,7 +304,7 @@ export default function Hero({ isLoaded, onLogosReveal }) {
       );
       const mainTop = mainScrollRef.current?.offsetTop ?? 0;
 
-      gsap.set([sparkleRef.current, scrollCueRef.current], {
+      gsap.set(scrollCueRef.current, {
         opacity: 1,
         y: 0,
       });
@@ -570,19 +569,6 @@ export default function Hero({ isLoaded, onLogosReveal }) {
           0.45
         )
         .fromTo(
-          sparkleRef.current,
-          { x: 0, y: 0, scale: 1, opacity: 1 },
-          {
-            x: 36,
-            y: 24,
-            scale: 1.6,
-            opacity: 0,
-            duration: 0.7,
-            ease: 'power2.in',
-          },
-          0.25
-        )
-        .fromTo(
           scrollCueRef.current,
           { y: 0, opacity: 1 },
           {
@@ -816,17 +802,6 @@ export default function Hero({ isLoaded, onLogosReveal }) {
           ease: 'sine.inOut',
         });
       });
-
-      if (sparkleRef.current) {
-        gsap.to(sparkleRef.current, {
-          y: -8,
-          rotation: 18,
-          duration: 3.8,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
 
       // Continuous opposing ink-cloud drift & breathing over bg.png
       if (inkVarARef.current) {
@@ -1341,21 +1316,6 @@ export default function Hero({ isLoaded, onLogosReveal }) {
           ))}
         </p>
       </div>
-
-      {/* Subtle 4-point sparkle accent bottom-right */}
-      <svg
-        ref={sparkleRef}
-        className="hero-sparkle"
-        viewBox="0 0 48 48"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M24 2C24 14.15 33.85 24 46 24C33.85 24 24 33.85 24 46C24 33.85 14.15 24 2 24C14.15 24 24 14.15 24 2Z"
-          stroke="rgba(0,0,0,0.12)"
-          strokeWidth="1.2"
-        />
-      </svg>
 
       {/* Minimal scroll indicator */}
       <button
