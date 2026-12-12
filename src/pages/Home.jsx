@@ -14,8 +14,8 @@ export default function Home({ isLoaded, onHeroLogosReveal }) {
     <>
       <main>
         <Hero isLoaded={isLoaded} onLogosReveal={onHeroLogosReveal} />
-        <div className="dark-curtain-shell">
-          <InkCurtainEdge />
+        <div className={`dark-curtain-shell${isLoaded ? ' is-curtain-active' : ''}`}>
+          <InkCurtainEdge isLoaded={isLoaded} />
           <Ticker />
           <About />
           <Education />

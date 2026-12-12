@@ -804,8 +804,13 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
   background: var(--bg);
 }
 
+.dark-curtain-shell:not(.is-curtain-active) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .dark-curtain-shell {
+  .dark-curtain-shell.is-curtain-active {
     margin-top: min(-100vh, -580px);
   }
 }
@@ -816,6 +821,7 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
   left: 0;
   right: 0;
   height: clamp(320px, 46vh, 460px);
+  opacity: 0;
   pointer-events: none;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 100%);

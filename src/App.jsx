@@ -14,7 +14,7 @@ export default function App() {
   const [showHeroNav, setShowHeroNav] = useState(false);
 
   useLenis(true);
-  const { activeSection, isScrolled, showTopButton, isPastHero } = useActiveSection();
+  const { activeSection, isScrolled, showTopButton, isPastHero } = useActiveSection(isLoaded);
 
   const handleLoaderComplete = useCallback(() => {
     setIsLoaded(true);

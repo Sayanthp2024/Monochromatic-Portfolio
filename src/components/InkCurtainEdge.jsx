@@ -40,17 +40,32 @@ function getSpriteStyle(clip) {
   };
 }
 
-export default function InkCurtainEdge() {
+export default function InkCurtainEdge({ isLoaded }) {
   const ridgeRef = useRef(null);
 
   useEffect(() => {
     const ridge = ridgeRef.current;
-    if (!ridge) return undefined;
+    if (!ridge || !isLoaded) return undefined;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return undefined;
 
     const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ridge,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: ridge,
+            start: 'top bottom',
+            end: 'top 70%',
+            scrub: true,
+          },
+        }
+      );
+
       const plumes = Array.from(ridge.querySelectorAll('.curtain-ink-plume'));
       plumes.forEach((plumeEl) => {
         const cfg = CURTAIN_PLUMES.find((item) => item.id === plumeEl.dataset.plumeId);
@@ -75,7 +90,7 @@ export default function InkCurtainEdge() {
     }, ridgeRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [isLoaded]);
 
   return (
     <div ref={ridgeRef} className="curtain-ink-ridge" aria-hidden="true">

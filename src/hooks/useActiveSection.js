@@ -6,7 +6,7 @@ const SECTION_IDS = ['home', 'about', 'education', 'skills', 'projects', 'experi
  * Tracks the currently active section ID based on scroll position,
  * scroll threshold, and whether the user has scrolled past the pinned hero.
  */
-export function useActiveSection() {
+export function useActiveSection(isLoaded = true) {
   const [activeSection, setActiveSection] = useState('home');
   const [scrollY, setScrollY] = useState(0);
   const [pastHero, setPastHero] = useState(false);
@@ -15,6 +15,12 @@ export function useActiveSection() {
     const updateScrollState = () => {
       const currentY = window.scrollY || window.pageYOffset || 0;
       setScrollY(currentY);
+
+      if (!isLoaded || currentY <= 40) {
+        setActiveSection('home');
+        setPastHero(false);
+        return;
+      }
 
       let current = 'home';
       for (const id of SECTION_IDS) {
@@ -41,7 +47,7 @@ export function useActiveSection() {
       window.removeEventListener('scroll', updateScrollState);
       window.removeEventListener('resize', updateScrollState);
     };
-  }, []);
+  }, [isLoaded]);
 
   return {
     activeSection,
