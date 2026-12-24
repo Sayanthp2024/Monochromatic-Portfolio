@@ -1,5 +1,5 @@
-import SkillsSection from './skills/SkillsSection';
+import InfiniteSkillTunnel from './skills/InfiniteSkillTunnel';
 
 export default function Skills() {
-  return <SkillsSection />;
+  return <InfiniteSkillTunnel />;
 }

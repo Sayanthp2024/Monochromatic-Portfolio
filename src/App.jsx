@@ -1,8 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import BackToTop from './components/BackToTop';
 import CustomCursor from './components/CustomCursor';
 import InteractiveBgGlow from './components/InteractiveBgGlow';
 import Loader from './components/Loader';
+import MobilePortfolio from './components/mobile/MobilePortfolio';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import { useActiveSection } from './hooks/useActiveSection';
@@ -12,9 +13,20 @@ import Home from './pages/Home';
 export default function App() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [showHeroNav, setShowHeroNav] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
 
-  useLenis(true);
-  const { activeSection, isScrolled, showTopButton, isPastHero } = useActiveSection(isLoaded);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  useLenis(!isMobile);
+  const { activeSection, isScrolled, showTopButton, isPastHero } = useActiveSection(isLoaded && !isMobile);
 
   const handleLoaderComplete = useCallback(() => {
     setIsLoaded(true);
@@ -23,6 +35,10 @@ export default function App() {
   const handleHeroLogosReveal = useCallback((visible) => {
     setShowHeroNav(visible);
   }, []);
+
+  if (isMobile) {
+    return <MobilePortfolio />;
+  }
 
   const isNavbarVisible = showHeroNav || isPastHero;
 

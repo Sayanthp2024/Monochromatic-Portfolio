@@ -177,7 +177,7 @@ export const PROJECTS = [
 
 export const EXPERIENCE_ITEMS = [
   {
-    date: '2025',
+    date: '2025 — Present',
     title: 'Tech Lead',
     subtitle: 'FOSS Club CEV',
     description:

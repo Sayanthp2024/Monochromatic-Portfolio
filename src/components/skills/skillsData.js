@@ -1,38 +1,44 @@
-export const SKILL_CATEGORIES = [
+export const SKILL_CHAPTERS = [
   {
     id: 'development',
-    index: '01',
+    num: '01',
     title: 'DEVELOPMENT',
-    description:
-      'Building responsive, accessible web interfaces and component-driven applications.',
-    skills: ['HTML', 'CSS', 'JavaScript', 'React'],
-    orbitRadius: 0.34,
+    subtitle: 'Building responsive, interactive digital products',
+    skills: ['C', 'Python', 'JavaScript', 'HTML5', 'CSS3', 'React.js', 'Node.js', 'Flutter', 'Dart'],
   },
   {
-    id: 'programming',
-    index: '02',
-    title: 'PROGRAMMING',
-    description:
-      'Writing structured, efficient logic across systems programming, scripting, and relational databases.',
-    skills: ['C', 'Python', 'SQL'],
-    orbitRadius: 0.48,
+    id: 'ai-intelligence',
+    num: '02',
+    title: 'AI & INTELLIGENCE',
+    subtitle: 'Exploring intelligent systems and language models',
+    skills: ['Machine Learning', 'Generative AI', 'LLM Integration', 'Prompt Engineering', 'RAG Fundamentals'],
   },
   {
-    id: 'tools',
-    index: '03',
-    title: 'TOOLS',
-    description:
-      'Collaborating cleanly with version control, open-source workflows, and modern developer tooling.',
-    skills: ['Git', 'GitHub', 'VS Code'],
-    orbitRadius: 0.62,
+    id: 'backend-database',
+    num: '03',
+    title: 'BACKEND & DATABASE',
+    subtitle: 'Structuring reliable APIs and data architectures',
+    skills: ['MongoDB', 'MySQL', 'Supabase', 'Express.js', 'REST APIs', 'Database Design'],
   },
   {
-    id: 'creative',
-    index: '04',
-    title: 'CREATIVE',
-    description:
-      'Crafting visual storytelling, motion pacing, and minimal user-centered interface systems.',
-    skills: ['Video Editing', 'UI Design'],
-    orbitRadius: 0.76,
+    id: 'tools-ecosystem',
+    num: '04',
+    title: 'TOOLS & ECOSYSTEM',
+    subtitle: 'Daily engineering workflows and cloud platforms',
+    skills: ['Git', 'GitHub', 'VS Code', 'Linux', 'Ubuntu', 'Kali Linux', 'Docker', 'AWS'],
+  },
+  {
+    id: 'creative-studio',
+    num: '05',
+    title: 'CREATIVE STUDIO',
+    subtitle: 'Crafting visual identity, motion, and interfaces',
+    skills: ['UI/UX Design', 'Web Design', 'Video Editing', 'Graphic Design', 'Visual Storytelling'],
+  },
+  {
+    id: 'leadership-community',
+    num: '06',
+    title: 'LEADERSHIP & COMMUNITY',
+    subtitle: 'Empowering teams and student tech communities',
+    skills: ['Leadership', 'Event Management', 'Communication', 'Public Speaking', 'Team Collaboration', 'Community Building'],
   },
 ];

@@ -8,6 +8,7 @@ import HeroAboutTransition from '../components/HeroAboutTransition';
 import InkCurtainEdge from '../components/InkCurtainEdge';
 import Projects from '../components/Projects';
 import Skills from '../components/Skills';
+import ChromePortalBreakthrough from '../components/skills/ChromePortalBreakthrough';
 import Ticker from '../components/Ticker';
 
 export default function Home({ isLoaded, onHeroLogosReveal }) {
@@ -22,6 +23,7 @@ export default function Home({ isLoaded, onHeroLogosReveal }) {
           <About />
           <Education />
           <Skills />
+          <ChromePortalBreakthrough />
           <Projects />
           <Experience />
           <Contact />

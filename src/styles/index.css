@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Manrope", "Inter", sans-serif;
   --font-serif: "Playfair Display", serif;
   --font-mono: "JetBrains Mono", monospace;
   --font-script: "Jim Nightshade", cursive;
@@ -17,15 +17,24 @@
   --bg: #080808;
   --bg2: #111111;
   --bg3: #1a1a1a;
+  --surface: rgba(16, 16, 16, 0.92);
+  --surface-elevated: rgba(24, 24, 24, 0.94);
   --border: rgba(255, 255, 255, 0.08);
-  --border2: rgba(255, 255, 255, 0.15);
+  --border2: rgba(255, 255, 255, 0.16);
+  --border-chrome: rgba(192, 192, 192, 0.28);
   --text: #ffffff;
+  --text-secondary: rgba(229, 229, 229, 0.78);
   --muted: rgba(255, 255, 255, 0.45);
+  --chrome-silver: #c0c0c0;
+  --bright-silver: #e5e5e5;
   --subtle: rgba(255, 255, 255, 0.12);
   --mono: "JetBrains Mono", monospace;
-  --sans: "Inter", sans-serif;
+  --sans: "Manrope", "Inter", sans-serif;
   --serif: "Playfair Display", serif;
-  --ease: 0.3s ease;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --container-max: 1200px;
+  --ease: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -928,10 +937,12 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
 }
 
 .sec-title {
+  font-family: var(--serif);
+  font-style: italic;
   font-size: clamp(2rem, 4.5vw, 3.2rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin-bottom: 2.5rem;
 }
 

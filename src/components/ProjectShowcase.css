@@ -28,9 +28,11 @@
 
 .ps3d-heading {
   margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: #f2f0ea;
   line-height: 1.1;
 }
