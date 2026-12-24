@@ -6,6 +6,7 @@ import { ArrowRight, ExternalLink, Github, X } from 'lucide-react';
 import { PROJECTS } from '../utils/portfolioData';
 import { getLenisInstance } from '../utils/scroll';
 import Button from './Button';
+import ProjectShowcase from './ProjectShowcase';
 import SectionHeader from './SectionHeader';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -94,64 +95,7 @@ export default function Projects() {
       <div className="wrap">
         <SectionHeader label="// 04 — Projects" title="Selected" emphasis="Works" />
 
-        <div ref={listRef} className="projects-list">
-          {PROJECTS.map((project) => (
-            <div key={project.num}>
-              <div className="proj-divider" aria-hidden="true" />
-              <div className="project-row-reveal">
-                <motion.article
-                  whileHover={{ x: 8 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                  onClick={() => setSelectedProject(project)}
-                  data-cursor-label="VIEW"
-                  className="project-row cursor-pointer"
-                >
-                  <div className="proj-num">{project.num}</div>
-
-                  <div className="proj-info">
-                    <div className="proj-tags">
-                      {project.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                  </div>
-
-                  <div className="proj-links">
-                    <motion.a
-                      href={project.liveUrl}
-                      target={project.liveUrl !== '#' ? '_blank' : undefined}
-                      rel={project.liveUrl !== '#' ? 'noopener noreferrer' : undefined}
-                      onClick={(e) => handleLiveClick(e, project)}
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.94 }}
-                      className="proj-btn"
-                      title="Project Details & Live Preview"
-                      aria-label={`View ${project.title} details`}
-                    >
-                      <ExternalLink />
-                    </motion.a>
-                    <motion.a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.94 }}
-                      className="proj-btn"
-                      title="GitHub"
-                      aria-label={`${project.title} on GitHub`}
-                    >
-                      <Github />
-                    </motion.a>
-                  </div>
-                </motion.article>
-              </div>
-            </div>
-          ))}
-          <div className="proj-divider" aria-hidden="true" />
-        </div>
+        <ProjectShowcase />
 
         <div className="proj-cta">
           <Button

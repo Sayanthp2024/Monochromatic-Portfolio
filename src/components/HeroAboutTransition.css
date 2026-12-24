@@ -1,0 +1,87 @@
+.hat-portal-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity;
+}
+
+.hat-portal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hat-portal-core {
+  position: relative;
+  width: clamp(220px, 34vw, 440px);
+  aspect-ratio: 1 / 1;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.hat-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hat-ring--outer {
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: radial-gradient(
+    circle,
+    transparent 56%,
+    rgba(18, 18, 18, 0.72) 66%,
+    rgba(198, 255, 77, 0.16) 72%,
+    transparent 76%
+  );
+  box-shadow:
+    0 0 48px rgba(198, 255, 77, 0.2),
+    inset 0 0 36px rgba(255, 255, 255, 0.12);
+}
+
+.hat-ring--mid {
+  inset: 12%;
+  border: 1.5px dashed rgba(198, 255, 77, 0.55);
+  box-shadow: 0 0 28px rgba(198, 255, 77, 0.18);
+  transform: translateZ(36px);
+}
+
+.hat-ring--inner {
+  inset: 26%;
+  border: 1px solid rgba(242, 240, 234, 0.35);
+  background: radial-gradient(
+    circle,
+    rgba(8, 8, 8, 0.92) 0%,
+    rgba(8, 8, 8, 0.45) 65%,
+    transparent 100%
+  );
+  box-shadow: inset 0 0 32px rgba(198, 255, 77, 0.22);
+  transform: translateZ(72px);
+}
+
+@media (max-width: 767px) {
+  .hat-portal-core {
+    width: 210px;
+  }
+
+  .hat-ring--mid,
+  .hat-ring--inner {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hat-portal-stage {
+    display: none;
+  }
+}

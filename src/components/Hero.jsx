@@ -802,18 +802,18 @@ export default function Hero({ isLoaded, onLogosReveal }) {
         });
       });
 
-      // Continuous opposing ink-cloud drift & breathing over bg.png
+      // Very subtle opposing ink-cloud drift & breathing over bg.png
       if (inkVarARef.current) {
         gsap.fromTo(
           inkVarARef.current,
-          { opacity: 0.26, scale: 0.99, x: -14, y: 8, rotation: -1.4 },
+          { opacity: 0.28, scale: 0.995, x: -7, y: 4, rotation: -0.6 },
           {
-            opacity: 0.56,
-            scale: 1.05,
-            x: 16,
-            y: -10,
-            rotation: 1.6,
-            duration: 7.4,
+            opacity: 0.42,
+            scale: 1.02,
+            x: 7,
+            y: -4,
+            rotation: 0.6,
+            duration: 9.5,
             repeat: -1,
             yoyo: true,
             ease: 'sine.inOut',
@@ -824,14 +824,14 @@ export default function Hero({ isLoaded, onLogosReveal }) {
       if (inkVarBRef.current) {
         gsap.fromTo(
           inkVarBRef.current,
-          { opacity: 0.5, scale: 1.04, x: 16, y: -8, rotation: 1.6 },
+          { opacity: 0.4, scale: 1.015, x: 7, y: -4, rotation: 0.6 },
           {
-            opacity: 0.22,
-            scale: 0.98,
-            x: -16,
-            y: 10,
-            rotation: -1.5,
-            duration: 8.8,
+            opacity: 0.26,
+            scale: 0.99,
+            x: -7,
+            y: 4,
+            rotation: -0.6,
+            duration: 11,
             repeat: -1,
             yoyo: true,
             ease: 'sine.inOut',
@@ -987,9 +987,9 @@ export default function Hero({ isLoaded, onLogosReveal }) {
     const handleEnter = () => {
       driftTween?.kill();
       driftTween = gsap.to(charEls, {
-        y: (idx) => (idx % 2 === 0 ? -9 : 9),
-        rotation: (idx) => (idx % 2 === 0 ? -3.5 : 3.5),
-        duration: 0.75,
+        y: (idx) => (idx % 2 === 0 ? -4.5 : 4.5),
+        rotation: (idx) => (idx % 2 === 0 ? -1.8 : 1.8),
+        duration: 0.85,
         stagger: { each: 0.045, from: 'center' },
         repeat: -1,
         yoyo: true,
@@ -1005,16 +1005,16 @@ export default function Hero({ isLoaded, onLogosReveal }) {
         const dx = e.clientX - cx;
         const dy = e.clientY - cy;
         const dist = Math.hypot(dx, dy);
-        const radius = 220;
+        const radius = 200;
 
         if (dist < radius) {
           const force = 1 - dist / radius;
-          const pushX = (dx / (dist || 1)) * force * -26;
-          const pushY = (dy / (dist || 1)) * force * -28;
+          const pushX = (dx / (dist || 1)) * force * -14;
+          const pushY = (dy / (dist || 1)) * force * -15;
           gsap.to(charEl, {
             x: pushX,
             y: pushY,
-            rotation: (idx % 2 === 0 ? 1 : -1) * force * 8,
+            rotation: (idx % 2 === 0 ? 1 : -1) * force * 4,
             duration: 0.35,
             ease: 'power3.out',
             overwrite: 'auto',

@@ -1,0 +1,321 @@
+.ps3d-showcase {
+  position: relative;
+  background-color: #080808;
+  color: #f2f0ea;
+  padding: 3.5rem 0 4rem;
+  border-top: 1px solid rgba(242, 240, 234, 0.08);
+  border-bottom: 1px solid rgba(242, 240, 234, 0.08);
+  margin-bottom: 3.5rem;
+}
+
+.ps3d-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.ps3d-kicker {
+  font-family: var(--mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.ps3d-heading {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #f2f0ea;
+  line-height: 1.1;
+}
+
+.ps3d-subheading {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(242, 240, 234, 0.62);
+}
+
+.ps3d-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.ps3d-card-wrap {
+  perspective: 1150px;
+  will-change: transform, opacity;
+}
+
+.ps3d-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 1.6rem;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(22, 22, 22, 0.88) 0%,
+    rgba(11, 11, 11, 0.94) 100%
+  );
+  border: 1px solid rgba(242, 240, 234, 0.12);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+  overflow: hidden;
+  outline: none;
+}
+
+.ps3d-card:hover,
+.ps3d-card:focus-visible {
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.72),
+    0 0 36px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.ps3d-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    360px circle at var(--ps3d-mx, 50%) var(--ps3d-my, 50%),
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.ps3d-card:hover .ps3d-glare {
+  opacity: 1;
+}
+
+.ps3d-preview {
+  position: relative;
+  height: 155px;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 240, 234, 0.1);
+  background-color: #0d0d0d;
+  overflow: hidden;
+  margin-bottom: 1.35rem;
+  transform: translateZ(22px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 1rem 1.15rem;
+}
+
+.ps3d-preview-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(242, 240, 234, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 240, 234, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.ps3d-preview-index {
+  position: relative;
+  font-family: var(--mono, monospace);
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(242, 240, 234, 0.16);
+}
+
+.ps3d-preview-tag {
+  position: relative;
+  font-family: var(--mono, monospace);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  background: rgba(8, 8, 8, 0.72);
+}
+
+.ps3d-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  transform: translateZ(26px);
+}
+
+.ps3d-category {
+  font-family: var(--mono, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(242, 240, 234, 0.58);
+}
+
+.ps3d-badge {
+  font-family: var(--mono, monospace);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+}
+
+.ps3d-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f2f0ea;
+  transform: translateZ(34px);
+}
+
+.ps3d-desc {
+  margin: 0 0 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(242, 240, 234, 0.72);
+  transform: translateZ(20px);
+}
+
+.ps3d-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+  transform: translateZ(24px);
+}
+
+.ps3d-chip {
+  font-family: var(--mono, monospace);
+  font-size: 0.68rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(242, 240, 234, 0.05);
+  border: 1px solid rgba(242, 240, 234, 0.1);
+  color: rgba(242, 240, 234, 0.85);
+}
+
+.ps3d-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(242, 240, 234, 0.09);
+  transform: translateZ(28px);
+}
+
+.ps3d-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ps3d-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(242, 240, 234, 0.16);
+  color: #f2f0ea;
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.ps3d-link-btn:hover,
+.ps3d-link-btn:focus-visible {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ps3d-link-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ps3d-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ps3d-explore-arrow {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ps3d-card:hover .ps3d-explore-arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 1024px) {
+  .ps3d-grid {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .ps3d-showcase {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .ps3d-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .ps3d-card {
+    padding: 1.25rem;
+  }
+
+  .ps3d-preview {
+    height: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps3d-card,
+  .ps3d-explore-arrow {
+    transition: none;
+  }
+}

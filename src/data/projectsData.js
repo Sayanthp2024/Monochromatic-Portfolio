@@ -1,0 +1,58 @@
+export const SHOWCASE_PROJECTS = [
+  {
+    id: 'priyadarshini-tea-estate',
+    index: '01',
+    name: 'Priyadarshini Tea Estate Management System',
+    category: 'Enterprise / Analytics',
+    description:
+      'A simple web-based data entry platform where data about the tea estate is recorded, managed, and analyzed to gain valuable operational insights.',
+    techStack: ['React', 'Node.js', 'PostgreSQL', 'Supabase', 'PDF Export'],
+    githubUrl: 'https://github.com/Sayanthp2024',
+    liveUrl: null,
+    featured: true,
+    accentGradient: 'radial-gradient(circle at 28% 28%, rgba(255, 255, 255, 0.14), transparent 62%)',
+    visualTag: 'ESTATE-SYSTEM',
+  },
+  {
+    id: 'restsnap',
+    index: '02',
+    name: 'RestSnap — Ticketing Platform',
+    category: 'Events / Full-Stack',
+    description:
+      'A comprehensive event ticketing and management platform, inspired by MakeMyPass. It streamlines the ticket booking process for users and simplifies event organization for creators.',
+    techStack: ['Next.js', 'Supabase', 'TypeScript', 'REST APIs'],
+    githubUrl: 'https://github.com/Sayanthp2024',
+    liveUrl: null,
+    featured: true,
+    accentGradient: 'radial-gradient(circle at 72% 26%, rgba(255, 255, 255, 0.12), transparent 60%)',
+    visualTag: 'TICKETING-HUB',
+  },
+  {
+    id: 'healink',
+    index: '03',
+    name: 'Healink — Patient Monitoring Platform',
+    category: 'HealthTech / Real-Time',
+    description:
+      'A real-time web application designed to monitor patient health metrics continuously, providing healthcare professionals with instant updates, reliable data tracking, and a streamlined interface.',
+    techStack: ['WebSockets', 'Real-Time Data', 'HealthTech', 'UI/UX'],
+    githubUrl: 'https://github.com/Sayanthp2024/healink',
+    liveUrl: null,
+    featured: true,
+    accentGradient: 'radial-gradient(circle at 32% 72%, rgba(255, 255, 255, 0.13), transparent 62%)',
+    visualTag: 'PATIENT-MONITOR',
+  },
+  {
+    id: 'sentiment-analysis',
+    index: '04',
+    name: 'Sentiment Analysis on Restaurant Reviews',
+    category: 'Machine Learning / NLP',
+    description:
+      'A machine learning project built with Python that applies Natural Language Processing (NLP) techniques to analyze and classify restaurant customer reviews, determining overall sentiment and customer satisfaction levels.',
+    techStack: ['Python', 'Machine Learning', 'NLP', 'Data Analysis'],
+    githubUrl: 'https://github.com/Sayanthp2024',
+    liveUrl: null,
+    featured: false,
+    accentGradient: 'radial-gradient(circle at 68% 70%, rgba(255, 255, 255, 0.11), transparent 62%)',
+    visualTag: 'NLP-CLASSIFIER',
+  },
+];
