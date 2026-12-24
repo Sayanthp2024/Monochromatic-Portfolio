@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import aboutPhoto from '../../assets/about-me.png';
 import './MobilePortfolio.css';
 
 const NAV_ITEMS = [
@@ -144,6 +145,23 @@ export default function MobilePortfolio() {
       <section id="mp-about" className="mp-section">
         <p className="mp-kicker">01 / DIGITAL IDENTITY</p>
         <h2 className="mp-heading">About Me</h2>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
+          <img
+            src={aboutPhoto}
+            alt="Sayanth P"
+            style={{
+              width: '72px',
+              height: '72px',
+              borderRadius: '50%',
+              objectFit: 'cover',
+              border: '1px solid rgba(192, 192, 192, 0.35)',
+              flexShrink: 0,
+            }}
+          />
+          <p className="mp-card-desc" style={{ margin: 0 }}>
+            Building fast, scalable, and expressive digital experiences with curiosity and craft.
+          </p>
+        </div>
         <div className="mp-swipe-row" aria-label="Identity dimensions">
           {DIMENSIONS.map((d) => (
             <article key={d.num} className="mp-swipe-card">

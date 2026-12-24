@@ -211,8 +211,10 @@ body.hovering:has(.cursor-outline.has-label) .cursor-dot {
 }
 
 .loader-name {
+  font-family: "Montserrat", "Inter", sans-serif;
   font-size: clamp(2rem, 6vw, 4rem);
   font-weight: 900;
+  -webkit-text-stroke: 1.5px currentColor;
   letter-spacing: -0.04em;
   display: block;
 }
