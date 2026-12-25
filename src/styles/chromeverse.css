@@ -1,0 +1,72 @@
+/* CHROMEVERSE — Global Cinematic 3D Animation Layer */
+
+.cv-loader-ring {
+  position: absolute;
+  width: clamp(180px, 32vw, 320px);
+  height: clamp(180px, 32vw, 320px);
+  border-radius: 50%;
+  border: 1px solid rgba(192, 192, 192, 0.24);
+  box-shadow:
+    inset 0 0 36px rgba(255, 255, 255, 0.08),
+    0 0 48px rgba(192, 192, 192, 0.12);
+  pointer-events: none;
+  transform: rotateX(64deg) rotateY(-14deg);
+  animation: cvRingSpin 8s linear infinite;
+}
+
+.cv-loader-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(229, 229, 229, 0.09) 48%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(229, 229, 229, 0.09) 52%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: cvSweep 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.cv-skip-btn {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(192, 192, 192, 0.28);
+  color: #e5e5e5;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-family: var(--mono, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.cv-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+@keyframes cvRingSpin {
+  0% { transform: rotateX(64deg) rotateY(-14deg) rotateZ(0deg); }
+  100% { transform: rotateX(64deg) rotateY(-14deg) rotateZ(360deg); }
+}
+
+@keyframes cvSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-loader-ring,
+  .cv-loader-sweep {
+    animation: none;
+  }
+}

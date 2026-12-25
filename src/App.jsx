@@ -7,8 +7,10 @@ import MobilePortfolio from './components/mobile/MobilePortfolio';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import { useActiveSection } from './hooks/useActiveSection';
+import { useChromeverse } from './hooks/useChromeverse';
 import { useLenis } from './hooks/useLenis';
 import Home from './pages/Home';
+import './styles/chromeverse.css';
 
 export default function App() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -26,6 +28,7 @@ export default function App() {
   }, []);
 
   useLenis(!isMobile);
+  useChromeverse(!isMobile && isLoaded);
   const { activeSection, isScrolled, showTopButton, isPastHero } = useActiveSection(isLoaded && !isMobile);
 
   const handleLoaderComplete = useCallback(() => {
