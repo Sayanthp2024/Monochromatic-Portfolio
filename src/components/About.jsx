@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Download } from 'lucide-react';
-import aboutPhoto from '../assets/about-portrait.png';
+import aboutPhoto from '../assets/about-portrait-pc.png';
 import Button from './Button';
 import './AboutIdentity.css';
 
